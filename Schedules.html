@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Schedule | OMSU Guide Map</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f3f4f6; color: #111827; }
+    header { background: #1d4ed8; color: #fff; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    header a { color: #fff; text-decoration: none; font-size: .9rem; }
+    main { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
+    .card { background: #fff; border-radius: .5rem; box-shadow: 0 1px 3px rgba(0,0,0,.15); padding: 1.25rem; margin-bottom: 1rem; }
+    h1 { margin: 0; font-size: 1.25rem; }
+    h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
+    .rooms { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .rooms button { padding: .5rem .9rem; border: 1px solid #d1d5db; background: #f9fafb; border-radius: .5rem; cursor: pointer; font-size: .875rem; }
+    .rooms button:hover { background: #e5e7eb; }
+    .rooms button.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { border: 1px solid #e5e7eb; padding: .6rem; text-align: left; font-size: .875rem; vertical-align: top; }
+    th { background: #eff6ff; }
+    td.free { color: #9ca3af; }
+    .now { background: #fef9c3; }
+    .empty { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>OMSU Guide Map – Room Schedule</h1>
+    <a href="Homepage.html">← Home</a>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Select a room / office</h2>
+      <div class="rooms" id="rooms"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="title">No room selected</h2>
+      <div class="table-wrap" id="schedule">
+        <p class="empty">Click a room above to see its schedule.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ====== EDIT YOUR DATA HERE ======
+    const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+    const schedules = {
+      "Room  MOR 101": [
+        { day: "Monday",    start: "08:00", end: "10:00", subject: "Object-Oriented Programming", instructor: "Ms. Erika Jane Tadeja" start},
+        { day: "Wednesday", start: "10:00", end: "12:00", subject: "Systems Integration and Architecture 2",  instructor: "Mr. Ronnie Del Rosario" }
+        
+
+      ],
+      "Room 102": [
+        { day: "Tuesday",  start: "09:00", end: "11:00", subject: "ENG 101 – Communication Skills", instructor: "Mrs. Cruz" },
+        { day: "Thursday", start: "09:00", end: "11:00", subject: "ENG 101 – Communication Skills", instructor: "Mrs. Cruz" }
+      ],
+      "Computer Lab": [
+        { day: "Monday", start: "10:00", end: "12:00", subject: "IT 102 – Programming 1", instructor: "Mr. Garcia" },
+        { day: "Friday", start: "13:00", end: "16:00", subject: "IT 103 – Web Development", instructor: "Mr. Garcia" }
+      ],
+      "Registrar's Office": [
+        { day: "Monday",    start: "08:00", end: "17:00", subject: "Open for transactions", instructor: "" },
+        { day: "Tuesday",   start: "08:00", end: "17:00", subject: "Open for transactions", instructor: "" },
+        { day: "Wednesday", start: "08:00", end: "17:00", subject: "Open for transactions", instructor: "" },
+        { day: "Thursday",  start: "08:00", end: "17:00", subject: "Open for transactions", instructor: "" },
+        { day: "Friday",    start: "08:00", end: "17:00", subject: "Open for transactions", instructor: "" }
+      ]
+    };
+    // =================================
+
+    const roomsEl = document.getElementById("rooms");
+    const titleEl = document.getElementById("title");
+    const scheduleEl = document.getElementById("schedule");
+
+    function to12h(t) {
+      const [h, m] = t.split(":").map(Number);
+      return ((h % 12) || 12) + ":" + String(m).padStart(2, "0") + (h >= 12 ? " PM" : " AM");
+    }
+
+    function isNow(entry) {
+      const now = new Date();
+      if (DAYS[now.getDay() - 1] !== entry.day) return false;
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const [sh, sm] = entry.start.split(":").map(Number);
+      const [eh, em] = entry.end.split(":").map(Number);
+      return mins >= sh * 60 + sm && mins < eh * 60 + em;
+    }
+
+    // Call this from your map: showSchedule("Room 101")
+    function showSchedule(room) {
+      const list = schedules[room];
+      titleEl.textContent = "Schedule: " + room;
+
+      document.querySelectorAll("#rooms button").forEach(b =>
+        b.classList.toggle("active", b.textContent === room)
+      );
+
+      if (!list || list.length === 0) {
+        scheduleEl.innerHTML = '<p class="empty">No schedule available for this room.</p>';
+        return;
+      }
+
+      let html = "<table><thead><tr><th>Day</th><th>Time</th><th>Subject / Activity</th><th>Instructor</th></tr></thead><tbody>";
+      DAYS.forEach(day => {
+        const entries = list.filter(e => e.day === day).sort((a, b) => a.start.localeCompare(b.start));
+        if (entries.length === 0) {
+          html += `<tr><td>${day}</td><td class="free" colspan="3">Free</td></tr>`;
+        } else {
+          entries.forEach(e => {
+            html += `<tr class="${isNow(e) ? "now" : ""}">
+              <td>${day}</td>
+              <td>${to12h(e.start)} – ${to12h(e.end)}</td>
+              <td>${e.subject}</td>
+              <td>${e.instructor || "—"}</td>
+            </tr>`;
+          });
+        }
+      });
+      html += "</tbody></table>";
+      scheduleEl.innerHTML = html;
+    }
+
+    // Build room buttons
+    Object.keys(schedules).forEach(room => {
+      const btn = document.createElement("button");
+      btn.textContent = room;
+      btn.addEventListener("click", () => showSchedule(room));
+      roomsEl.appendChild(btn);
+    });
+
+    // Open a room directly from the map: schedule.html?room=Room%20101
+    const params = new URLSearchParams(location.search);
+    if (params.get("room")) showSchedule(params.get("room"));
+  </script>
+</body>
+</html>

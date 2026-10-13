@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OMSUGuideMap</title>
+  <style>
+    /* paste all the CSS you already have here */
+  </style>
+</head>
+<body>
+<section>
+  <div>
+    <a href="#">OMSUGuideMap</a>
+    <div>
+      <div>
+        <h1>Sign in to your account</h1>
+
+        <form id="loginForm">
+          <div>
+            <label for="email">Your email</label>
+            <input type="email" id="email" placeholder="email@" required>
+          </div>
+          <div>
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="••••••••" required>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div class="flex items-start">
+              <div class="flex items-center h-5">
+                <input id="remember" type="checkbox">
+              </div>
+              <div class="ml-3 text-sm">
+                <label for="remember">Remember me</label>
+              </div>
+            </div>
+            <a href="#" id="showReset">Forgot password?</a>
+          </div>
+
+          <button type="submit">Sign in</button>
+          <p id="message" style="margin-top:1rem;"></p>
+          <p>Don’t have an account yet? <a href="#">Sign up</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const KEY = "omsu_users";
+const getUsers = () => JSON.parse(localStorage.getItem(KEY) || "{}");
+
+async function hash(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const pw = document.getElementById("password").value;
+  const remember = document.getElementById("remember").checked;
+  const message = document.getElementById("message");
+  const users = getUsers();
+
+  if (users[email] && users[email] === await hash(pw)) {
+    // Remember the login: localStorage survives closing the browser, sessionStorage doesn't
+    const store = remember ? localStorage : sessionStorage;
+    store.setItem("omsu_loggedIn", email);
+
+    window.location.href = "home.html";   // change to your home page filename
+  } else {
+    message.style.color = "crimson";
+    message.textContent = "Wrong email or password.";
+  }
+});
+</script>
+</body>
+</html>

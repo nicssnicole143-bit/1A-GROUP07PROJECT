@@ -1,0 +1,33 @@
+:root{--bg:#f4f6f8;--card:#fff;--ink:#14202b;--muted:#5b6b7a;--line:#cfd8e0;--room:#fff;--hover:#dbeafe;--sel:#2563eb;--red:#dc2626;--blue:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--ink:#e5edf5;--muted:#94a3b8;--line:#334155;--room:#243247;--hover:#1e3a8a;--sel:#60a5fa}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--blue);color:#fff}
+header h1{font-size:18px;margin:0}
+header small{opacity:.85}
+.wrap{display:grid;grid-template-columns:1fr 340px;gap:14px;padding:14px;max-width:1500px;margin:auto}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.tools{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.tools input{flex:1;min-width:150px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--room);color:var(--ink)}
+.tools button{padding:8px 12px;border:0;border-radius:8px;background:var(--sel);color:#fff;cursor:pointer}
+svg{width:100%;height:auto;display:block}
+.room rect{fill:var(--room);stroke:var(--ink);stroke-width:1.5;cursor:pointer;transition:fill .15s}
+.room:hover rect{fill:var(--hover)}
+.room.active rect{fill:var(--sel);stroke:var(--sel)}
+.room.active text{fill:#fff}
+.room.dim{opacity:.25}
+.room text{font-size:11px;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.room .c{font-weight:700}
+.bldg{font-size:11px;font-weight:700;fill:var(--muted)}
+.plain rect{fill:none;stroke:var(--muted);stroke-dasharray:4 3;pointer-events:none}
+.plain text{font-size:12px;fill:var(--muted);text-anchor:middle}
+#route{stroke:var(--red);stroke-width:4;stroke-dasharray:10 7;fill:none;animation:d 1s linear infinite}
+@keyframes d{to{stroke-dashoffset:-34}}
+#panel h2{margin:0 0 2px;font-size:20px}
+#panel .sub{color:var(--muted);margin-bottom:10px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
