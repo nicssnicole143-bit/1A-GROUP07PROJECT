@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind.config.js"></script>
+    
+
+    <link rel="stylesheet" href="nav.css">
+    
+    
+    
+    <button data-drawer-target="default-sidebar" data-drawer-toggle="default-sidebar" aria-controls="default-sidebar" type="button" class="inline-flex items-center p-2 mt-2 ml-3 text-sm text-gray-500 rounded-lg sm:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
+   <span class="sr-only">Open sidebar</span>
+   <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+      <path clip-rule="evenodd" fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z"></path>
+   </svg>
+</button>
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>
+            Welcome to<br>
+            <strong>OMSU Guide Map</strong>
+        </h1>
+
+        <p>Explore the campus with ease.</p>
+    </div>
+</div>
+
+<div class="info">
+    <img src="omsu.jpg" alt="Building">
+    
+    <div>
+        <h2>Welcome to OMSU Guide Map!</h2>
+        <p> Your all-in-one campus guide designed to help students, visitors, faculty, and staff easily explore and navigate the Occidental Mindoro State University (OMSU) campus. Discover important buildings, offices, classrooms, facilities, and other key locations around the university.
+          Whether you are a new student looking for a building, a visitor searching for an office, or someone exploring the campus, OMSU Guide Map makes finding your destination easier, faster, and more convenient.
+          Explore the campus. Find your destination. Navigate with confidence.</p>
+    </div>
+</div>
+<div class="info">
+    <img src="library.jpg">
+  
+    <div>
+        <h3>The OMSU Library is located on the second floor of the building, next to the comfort room (CR). It is a convenient place for students who need a quiet and comfortable space to study, read, and complete their academic activities.
+         The library can also serve as a study area and a place where students can stay while attending their online classes. Students may use the space to work on their assignments, conduct research, review their lessons, and access learning resources. It is especially helpful for students who need a place to focus on their schoolwork between classes.
+         In addition, the library has staff members who are available to assist students with their questions and concerns. They can help students find information and provide guidance when needed. Another useful feature is the free Wi-Fi, which allows students to connect to the internet for online classes, research, and other educational activities.</h3>
+    </div>
+  </div>
+
+  <div class="links">
+  <a href="mapa.html">📌Map</a>
+  <a href="Schedule.html">📋Schedule</a>
+  <a href="Programs.html">📚Program</a>
+  <a href="PICTURE.html">🗺️Map Picture</a>
+  </div>
+  
+
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMSC Navigation</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="content">
+        <h1 id="pageTitle">Home</h1>
+        <p id="pageDescription">Welcome to OMSC Emergency Exit Plan.</p>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+
+        <a href="#" class="nav-item active" data-page="Home">
+            <i class="fas fa-house"></i>
+            <span>Home</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="Map">
+            <i class="fas fa-map-location-dot"></i>
+            <span>Map</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="Schedule">
+            <i class="fas fa-calendar-days"></i>
+            <span>Schedule</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="Program">
+            <i class="fas fa-code"></i>
+            <span>Program</span>
+        </a>
+
+    </nav>
+    
+</body>
+</html>
+  
+<aside id="default-sidebar" class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full sm:translate-x-0"  aria-label="Sidenav">
+  <div class="overflow-y-auto py-5 px-3 h-full bg-white border-r border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+      <ul class="space-y-2">
+         <li>
+              <a href="index.html"class="flex items-center p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 group">
+                 <img src="logo.jpg" alt="OMSU Guide Map Logo"class="w-10 h-10 object-contain">
+                 <span class="ml-3 text-base font-semibold text-gray-900 dark:text-white">OMSU Guide Map</span>
+              </a>
+          </li>
+          
+          <li>
+             <div class="flex items-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+                <a href="mapa.html" class="flex flex-1 items-center p-3 sm:p-2 text-base text-gray-900 dark:text-white">
+                <svg aria-hidden="true" class="flex-shrink-0 w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2V5z"></path></svg>
+                <span class="ml-3">Maps</span> </a>
+             <button type="button" aria-label="Show Maps menu" aria-controls="dropdown-map" data-collapse-toggle="dropdown-map" class="p-3 sm:p-2 text-gray-500 rounded-lg dark:text-gray-400">
+              <svg aria-hidden="true" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+             </button>
+             </div>
+             <ul id="dropdown-map" class="hidden py-2 space-y-2">
+           </ul>
+          </li>
+          <li>
+            <div class="flex items-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+              <a href="Schedule.html" class="flex flex-1 items-center p-3 sm:p-2 text-base font-normal text-gray-900 dark:text-white">
+              <svg aria-hidden="true" class="flex-shrink-0 w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path></svg>
+              <span class="ml-3 whitespace-nowrap">Schedule</span></a>
+            <button type="button" aria-label="Show Schedule menu" aria-controls="dropdown-schedule" data-collapse-toggle="dropdown-schedule" class="p-3 sm:p-2 text-gray-500 rounded-lg dark:text-gray-400">
+               <svg aria-hidden="true" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+            </button>
+            </div>
+
+            <li>
+            <div class="flex items-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+              <a href="PICTURE.html" class="flex flex-1 items-center p-3 sm:p-2 text-base font-normal text-gray-900 dark:text-white">
+              <svg aria-hidden="true" class="flex-shrink-0 w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path></svg>
+              <span class="ml-3 whitespace-nowrap">Map Picture</span></a>
+            <button type="button" aria-label="Show Schedule menu" aria-controls="dropdown-schedule" data-collapse-toggle="dropdown-schedule" class="p-3 sm:p-2 text-gray-500 rounded-lg dark:text-gray-400">
+               <svg aria-hidden="true" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+            </button>
+            </div>
+    
+          <li>
+             <div class="flex items-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+                <a href="Programs.html" class="flex flex-1 items-center p-3 sm:p-2 text-base font-normal text-gray-900 dark:text-white">
+                <svg aria-hidden="true" class="flex-shrink-0 w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path></svg>
+                <span class="ml-3 whitespace-nowrap">Programs</span> </a>
+             <button type="button" aria-label="Show Programs menu" aria-controls="dropdown-programs" data-collapse-toggle="dropdown-programs"  class="p-3 sm:p-2 text-gray-500 rounded-lg dark:text-gray-400">
+                <svg aria-hidden="true" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+             </button>
+             </div>
+
+      <ul id="dropdown-programs" class="hidden py-2 space-y-2">
+         <li>
+            <a href="Programs.html" class="flex items-center p-3 sm:p-2 pl-11 w-full text-base font-normal text-gray-900 rounded-lg transition duration-75 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700">All Programs</a>
+         </li>
+         <li>
+            <a href="#" class="flex items-center p-3 sm:p-2 pl-11 w-full text-base font-normal text-gray-900 rounded-lg transition duration-75 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700">Kanban</a>
+         </li>
+         <li>
+            <a href="#" class="flex items-center p-3 sm:p-2 pl-11 w-full text-base font-normal text-gray-900 rounded-lg transition duration-75 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700">Calendar</a>
+         </li>
+      </ul>
+   </li>
+                       
+      <ul class="pt-5 mt-5 space-y-2 border-t border-gray-200 dark:border-gray-700">
+  </div>
+
+  
+  
+  
+
+  </div>
+</aside>
+
+<script src="nav.js"></script>
+</body>
+</head>
+
